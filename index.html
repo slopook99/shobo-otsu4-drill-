@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,63 +8,632 @@
 <title>消防設備士乙4 本番対策ドリル</title>
 <style>
 :root{--navy:#17365d;--blue:#245a96;--bg:#f3f5f8;--ink:#202938;--muted:#687386;--line:#d9e0e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
-header{background:var(--navy);color:white;padding:20px 17px 17px}header h1{font-size:20px;margin:0 0 5px}header p{font-size:12px;margin:0;color:#dce7f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+header{background:var(--navy);color:white;padding:20px 17px}
+header h1{font-size:20px;margin:0 0 5px}
+header p{font-size:12px;margin:0;color:#dce7f5}
 main{max-width:720px;margin:auto;padding:14px;padding-bottom:40px}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 2px 9px #15253a0d}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.muted{color:var(--muted);font-size:12px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4f7fa;border-radius:10px;padding:10px 7px;text-align:center}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
-h2{font-size:17px;line-height:1.55;margin:10px 0 15px}.tag{display:inline-block;background:#eaf0f7;color:#294b72;padding:5px 9px;border-radius:20px;font-size:11px}
-button,select{font:inherit}button{border:0;border-radius:10px;padding:13px 14px;width:100%;font-size:14px;font-weight:650;background:var(--blue);color:white;margin-top:9px;cursor:pointer}
-button.secondary{background:#e9eef4;color:#27384c}button.ghost{background:white;border:1px solid var(--line);color:#27384c}
-.option{background:#fff;color:#26364a;border:1px solid #ccd5e0;text-align:left;font-weight:500;line-height:1.45}.option:disabled{opacity:1}.option.correct{background:#e0f3e6;border-color:#55a875;color:#155b32}.option.wrong{background:#ffe5e5;border-color:#d77;color:#8b2020}
-#feedback{line-height:1.7;margin-top:14px;font-size:14px}.hidden{display:none!important}
-select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;margin-top:6px}
-.progress{height:6px;background:#e8edf3;border-radius:10px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:#3978b9;width:0}
+.card{background:white;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 2px 9px #15253a0d}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.muted{color:var(--muted);font-size:12px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f4f7fa;border-radius:10px;padding:10px 7px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:17px;line-height:1.65;margin:14px 0}
+.tag{display:inline-block;background:#eaf0f7;color:#294b72;padding:5px 9px;border-radius:20px;font-size:11px}
+button,select{font:inherit}
+button{border:0;border-radius:10px;padding:13px 14px;width:100%;font-size:14px;font-weight:650;background:var(--blue);color:white;margin-top:9px;cursor:pointer}
+button.secondary{background:#e9eef4;color:#27384c}
+button.ghost{background:white;border:1px solid var(--line);color:#27384c}
+button:disabled{opacity:.5;cursor:not-allowed}
+.option{background:white;color:#26364a;border:1px solid #ccd5e0;text-align:left;font-weight:500;line-height:1.55}
+.option:disabled{opacity:1}
+.option.correct{background:#e0f3e6;border-color:#55a875;color:#155b32}
+.option.wrong{background:#ffe5e5;border-color:#d77;color:#8b2020}
+#feedback{line-height:1.8;margin-top:14px;font-size:14px}
+.hidden{display:none!important}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;margin-top:6px;margin-bottom:12px}
+.progress{height:6px;background:#e8edf3;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:#3978b9;width:0;transition:width .2s}
+.note{font-size:12px;line-height:1.7;color:var(--muted)}
 .smallbtn{width:auto;padding:8px 10px;font-size:12px;margin:0}
-#question{white-space:pre-wrap}.note{font-size:12px;line-height:1.6;color:var(--muted)}
+#question{white-space:pre-wrap}
 </style>
 </head>
 <body>
-<header><h1>消防設備士 乙種第4類</h1><p>本番対策ドリル｜免除科目対応・学習履歴保存</p></header>
+<header>
+<h1>消防設備士 乙種第4類</h1>
+<p>本番対策ドリル｜学習履歴保存対応</p>
+</header>
+
 <main>
+
 <section class="card">
- <div class="statgrid">
-  <div class="stat"><b id="total">0</b><span>累計回答</span></div>
-  <div class="stat"><b id="correctTotal">0</b><span>正解</span></div>
-  <div class="stat"><b id="rate">0%</b><span>正答率</span></div>
- </div>
- <div class="row" style="margin-top:12px"><span class="muted" id="bankCount">収録問題</span><span class="muted" id="today">今日 0問</span></div>
+<div class="statgrid">
+<div class="stat"><b id="total">0</b><span>累計回答</span></div>
+<div class="stat"><b id="correctTotal">0</b><span>正解</span></div>
+<div class="stat"><b id="rate">0%</b><span>正答率</span></div>
+</div>
+<div class="row" style="margin-top:12px">
+<span class="muted" id="bankCount">収録問題</span>
+<span class="muted" id="today">今日 0問</span>
+</div>
 </section>
+
 <section class="card">
- <div class="row"><b>出題設定</b><span class="tag">電気分野は除外</span></div>
- <label class="muted" for="mode">出題モード</label>
- <select id="mode"><option value="all">全問題からランダム</option><option value="law">消防関係法令</option><option value="device">構造・機能</option><option value="standard">規格</option><option value="practical">実技・鑑別</option><option value="wrong">間違えた問題</option></select>
- <label class="muted" for="count">出題数</label>
- <select id="count"><option>10</option><option>20</option><option>30</option><option>50</option><option value="all">全問</option></select>
- <button id="start">この設定でスタート</button>
- <p class="note">第二種電気工事士免状による科目免除を想定した練習用設定。免除の適用には免状の所持と受験申請時の手続きが必要。免除を申請しない場合は、電気分野も別途学習してね。</p>
+<div class="row">
+<b>出題設定</b>
+<span class="tag">電気分野除外</span>
+</div>
+
+<label class="muted" for="mode">出題モード</label>
+<select id="mode">
+<option value="all">全問題からランダム</option>
+<option value="law">消防関係法令</option>
+<option value="device">構造・機能</option>
+<option value="standard">規格</option>
+<option value="practical">実技・鑑別</option>
+<option value="wrong">間違えた問題</option>
+</select>
+
+<label class="muted" for="count">出題数</label>
+<select id="count">
+<option>10</option>
+<option>20</option>
+<option>30</option>
+<option>50</option>
+<option value="all">全問</option>
+</select>
+
+<button id="start">この設定でスタート</button>
+
+<p class="note">
+第二種電気工事士免状による電気分野の免除を想定した練習用設定。実際の免除には受験申請時の手続きが必要。
+</p>
 </section>
+
 <section class="card" id="quiz">
- <div class="row"><span class="muted" id="progressText">準備完了</span><span class="tag" id="category">乙4</span></div>
- <div class="progress"><div id="bar"></div></div>
- <h2 id="question">「この設定でスタート」を押してね。</h2>
- <div id="options"></div><div id="feedback"></div>
- <button id="next" class="hidden">次の問題</button>
+<div class="row">
+<span class="muted" id="progressText">準備完了</span>
+<span class="tag" id="category">乙4</span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="question">「この設定でスタート」を押してね。</h2>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="next" class="hidden">次の問題</button>
 </section>
+
 <section class="card">
- <b>学習記録</b>
- <div class="row" style="margin-top:12px"><span class="muted">今日の回答</span><b id="todayCount">0問</b></div>
- <div class="row" style="margin-top:8px"><span class="muted">間違えた問題（重複なし）</span><b id="wrongCount">0問</b></div>
- <button class="secondary" id="review">間違えた問題を復習</button>
- <button class="secondary" id="export">学習記録をバックアップ（JSON）</button>
- <button class="secondary" id="reset">学習記録をリセット</button>
+<b>学習記録</b>
+<div class="row" style="margin-top:12px">
+<span class="muted">今日の回答</span>
+<b id="todayCount">0問</b>
+</div>
+<div class="row" style="margin-top:8px">
+<span class="muted">間違えた問題（重複なし）</span>
+<b id="wrongCount">0問</b>
+</div>
+<button class="secondary" id="review">間違えた問題を復習</button>
+<button class="secondary" id="export">学習記録をバックアップ（JSON）</button>
+<button class="secondary" id="reset">学習記録をリセット</button>
 </section>
+
 <section class="card">
- <b>収録範囲・注意</b>
- <p class="note">消防関係法令（共通・類別）、自動火災報知設備等の構造・機能、規格、実技の鑑別を収録。電気工事士免状による免除を想定し、電気分野を通常出題から除外している。</p>
- <p class="note">この問題集は学習用のオリジナル問題で、消防試験研究センターの過去問題そのものではないよ。法令・設置基準・数値問題は、受験年度の最新法令・公式教材で必ず照合してね。実際の試験では免除申請の有無で出題範囲・問題数が変わる。</p>
+<b>収録範囲・注意</b>
+<p class="note">
+消防関係法令、乙4の構造・機能、規格、実技鑑別を収録。電気分野は通常出題から除外している。
+</p>
+<p class="note">
+本問題はオリジナルの学習問題であり、実際の過去問題ではない。法令・数値・設置基準は最新の公式教材で確認すること。
+</p>
 </section>
+
 </main>
+
 <script>
 const QUESTIONS = [
+
+{
+id:1,cat:"law",name:"消防関係法令",
+q:"消防法において、消防用設備等の設置及び維持の義務を負う者として、原則として正しいものはどれか。",
+c:["防火管理者","関係者","消防設備士","消防長"],
+a:1,
+e:"消防法第17条では、防火対象物の関係者に消防用設備等の設置・維持義務が定められている。"
+},
+{
+id:2,cat:"law",name:"消防関係法令",
+q:"消防用設備等の工事または整備を行うことができる消防設備士について、乙種消防設備士の説明として正しいものはどれか。",
+c:["指定された類の整備のみ行える","すべての類の工事を行える","甲種と同じ範囲の工事を行える","消防用設備等の点検だけを行える"],
+a:0,
+e:"乙種消防設備士は、免状に指定された類の消防用設備等の整備を行うことができる。工事は甲種の業務範囲。"
+},
+{
+id:3,cat:"law",name:"消防関係法令",
+q:"消防設備士免状を携帯する必要があるのは、どのような場合か。",
+c:["消防用設備等の工事または整備に従事するとき","消防設備士試験を受験するとき","消防署に立ち入るとき","消防設備士講習を受講するとき"],
+a:0,
+e:"消防設備士は、工事または整備に従事するとき免状を携帯する必要がある。"
+},
+{
+id:4,cat:"law",name:"消防関係法令",
+q:"消防設備士免状の写真について、原則として必要となる手続きはどれか。",
+c:["10年ごとに写真の書換えを行う","毎年更新する","5年ごとに免状を再取得する","更新は一切不要"],
+a:0,
+e:"消防設備士免状は、原則として交付を受けた日から10年以内ごとに写真の書換えが必要。"
+},
+{
+id:5,cat:"law",name:"消防関係法令",
+q:"消防設備士が受ける義務のある講習について、正しいものはどれか。",
+c:["免状交付後、最初の講習は必ず1年以内","免状交付後の最初の講習は原則として2年以内、その後は前回講習後5年以内","講習は任意である","講習は毎年受けなければならない"],
+a:1,
+e:"消防設備士講習は、免状交付後の最初の講習について原則2年以内、その後は前回講習後5年以内に受講する。"
+},
+{
+id:6,cat:"law",name:"消防関係法令",
+q:"防火管理者の主な役割として正しいものはどれか。",
+c:["消防設備の製造","消防計画の作成や防火管理上必要な業務","消防設備士免状の交付","消防用設備等の設計のみ"],
+a:1,
+e:"防火管理者は消防計画の作成、消火・通報・避難訓練など防火管理上必要な業務を行う。"
+},
+{
+id:7,cat:"law",name:"消防関係法令",
+q:"消防用設備等の点検について、正しい説明はどれか。",
+c:["点検は消防設備士だけが行える","点検は消防法令に基づき定期的に行う","点検は火災発生後だけ行う","点検は建物所有者の任意である"],
+a:1,
+e:"消防用設備等は消防法令に基づき定期的な点検が必要。点検資格者や消防設備士が行う設備もある。"
+},
+{
+id:8,cat:"law",name:"消防関係法令",
+q:"消防用設備等の点検結果を消防長または消防署長に報告する期間として、一般的な防火対象物で正しいものはどれか。",
+c:["毎月","6か月ごと","1年ごと","3年ごと"],
+a:2,
+e:"一般的な防火対象物では1年に1回の報告。特定防火対象物は原則1年に1回、非特定防火対象物は3年に1回。"
+},
+{
+id:9,cat:"law",name:"消防関係法令",
+q:"消防用設備等の点検における機器点検の周期として正しいものはどれか。",
+c:["6か月に1回","1年に1回","2年に1回","3年に1回"],
+a:0,
+e:"機器点検は6か月に1回実施する。総合点検は原則1年に1回。"
+},
+{
+id:10,cat:"law",name:"消防関係法令",
+q:"消防用設備等の総合点検の実施周期として正しいものはどれか。",
+c:["3か月に1回","6か月に1回","1年に1回","3年に1回"],
+a:2,
+e:"総合点検は原則として1年に1回実施する。"
+},
+
+{
+id:11,cat:"device",name:"構造・機能",
+q:"自動火災報知設備における受信機の主な役割はどれか。",
+c:["煙を直接吸引する","感知器等からの火災信号を受信し、火災表示や警報を行う","消火薬剤を放出する","避難器具を作動させる"],
+a:1,
+e:"受信機は感知器や発信機からの信号を受信し、火災表示・警報などを行う。"
+},
+{
+id:12,cat:"device",name:"構造・機能",
+q:"差動式スポット型感知器の作動原理として正しいものはどれか。",
+c:["周囲温度が一定温度以上になると作動する","温度上昇率が一定以上になると作動する","煙の濃度を検出する","炎の紫外線を検出する"],
+a:1,
+e:"差動式は温度の上昇率を検出する。定温式は一定温度以上で作動する。"
+},
+{
+id:13,cat:"device",name:"構造・機能",
+q:"定温式スポット型感知器の作動原理として正しいものはどれか。",
+c:["一定温度以上になると作動する","温度上昇率だけを検出する","煙の濃度を検出する","音を検出する"],
+a:0,
+e:"定温式感知器は、周囲温度が一定の設定温度以上になることで作動する。"
+},
+{
+id:14,cat:"device",name:"構造・機能",
+q:"光電式スポット型煙感知器の検出原理として正しいものはどれか。",
+c:["煙による光の散乱または減光を利用する","温度上昇を利用する","炎の熱を利用する","空気の流速を利用する"],
+a:0,
+e:"光電式は煙による光の散乱または減光などを利用して煙を検出する。"
+},
+{
+id:15,cat:"device",name:"構造・機能",
+q:"煙感知器の設置場所として、一般に適さない場所はどれか。",
+c:["煙が滞留しやすい場所","換気口付近など気流の影響を強く受ける場所","天井面","居室の天井付近"],
+a:1,
+e:"換気口付近などは気流により煙が流され、感知が遅れる可能性がある。"
+},
+{
+id:16,cat:"device",name:"構造・機能",
+q:"発信機の主な役割として正しいものはどれか。",
+c:["人が火災を発見した際に手動で火災信号を送る","煙を自動検出する","防火戸を常時開放する","消火ポンプを手動停止する"],
+a:0,
+e:"発信機は火災を発見した人が手動で操作して火災信号を送る装置。"
+},
+{
+id:17,cat:"device",name:"構造・機能",
+q:"地区音響装置の役割として正しいものはどれか。",
+c:["火災の発生を音響で知らせる","火災の煙を排出する","消火薬剤を放出する","感知器の電源を供給する"],
+a:0,
+e:"地区音響装置は火災発生を音響によって知らせる。"
+},
+{
+id:18,cat:"device",name:"構造・機能",
+q:"火災表示試験の主な目的として正しいものはどれか。",
+c:["受信機の火災表示機能を確認する","感知器の製造年月を確認する","建物の耐火性能を確認する","消火器の薬剤量を確認する"],
+a:0,
+e:"火災表示試験では、受信機の火災表示や関連機能が正常に動作するか確認する。"
+},
+{
+id:19,cat:"device",name:"構造・機能",
+q:"P型受信機の説明として正しいものはどれか。",
+c:["感知器等からの信号を受信する方式の受信機","煙を直接検出する感知器","消火ポンプ専用の制御盤","ガス漏れ専用の受信機"],
+a:0,
+e:"P型受信機は感知器や発信機からの信号を受信する自動火災報知設備の受信機。"
+},
+{
+id:20,cat:"device",name:"構造・機能",
+q:"終端抵抗器を設ける主な目的として正しいものはどれか。",
+c:["回路の断線などを監視するため","電圧を必ず2倍にするため","火災を直接検出するため","音響装置の音量を調整するため"],
+a:0,
+e:"終端抵抗器は回路の末端に設け、回路の断線などを監視するために使用される。"
+},
+{
+id:21,cat:"device",name:"構造・機能",
+q:"自動火災報知設備において、感知器が火災を感知した際に行われる動作として正しいものはどれか。",
+c:["受信機に火災信号を送る","必ず消火薬剤を放出する","必ず防火戸を開放する","必ず非常電源を停止する"],
+a:0,
+e:"感知器は火災を感知すると受信機に信号を送る。連動制御は設備構成によって異なる。"
+},
+{
+id:22,cat:"device",name:"構造・機能",
+q:"差動式分布型感知器が主に利用するものはどれか。",
+c:["空気管内の圧力変化","煙による光の散乱","炎の紫外線","水の導電率"],
+a:0,
+e:"差動式分布型感知器は空気管内の空気膨張による圧力変化などを利用する。"
+},
+{
+id:23,cat:"device",name:"構造・機能",
+q:"火災受信機の予備電源の役割として正しいものはどれか。",
+c:["常用電源が停止した場合に電力を供給する","建物全体の電力を発電する","感知器の感度を調整する","受信機の音量だけを増幅する"],
+a:0,
+e:"予備電源は常用電源が停止した場合に受信機などへ電力を供給する。"
+},
+{
+id:24,cat:"device",name:"構造・機能",
+q:"自動火災報知設備における地区表示灯の役割として正しいものはどれか。",
+c:["火災が発生した警戒区域を表示する","感知器の製造番号を表示する","建物の電気使用量を表示する","受信機の内部温度を表示する"],
+a:0,
+e:"地区表示灯は火災信号が発生した地区を表示するために設けられる。"
+},
+
+{
+id:25,cat:"standard",name:"規格",
+q:"自動火災報知設備の感知器に表示される内容として、一般に該当するものはどれか。",
+c:["感知器の種類や型式","建物の所有者の氏名","消防署の電話番号","設置工事の請負金額"],
+a:0,
+e:"感知器には種類や型式など、製品を識別するための事項が表示される。"
+},
+{
+id:26,cat:"standard",name:"規格",
+q:"自動火災報知設備に用いる感知器について、正しい説明はどれか。",
+c:["感知器には熱感知器や煙感知器などがある","感知器はすべて同じ原理で作動する","感知器は必ず屋外に設置する","感知器は火災発生後に交換するもの"],
+a:0,
+e:"感知器には熱、煙、炎などを検出する種類がある。"
+},
+{
+id:27,cat:"standard",name:"規格",
+q:"火災報知設備の受信機に設けられる音響装置の目的はどれか。",
+c:["火災や異常などを音で知らせる","感知器の温度を下げる","電源電圧を調整する","煙を吸引する"],
+a:0,
+e:"受信機の音響装置は火災や異常などを音で知らせるためのもの。"
+},
+{
+id:28,cat:"standard",name:"規格",
+q:"感知器の感度について、正しい説明はどれか。",
+c:["種類や性能に応じて定められた基準がある","すべての感知器で同一である","設置後は変更できないため検査不要","感度は製造者が自由に決められる"],
+a:0,
+e:"感知器の感度や性能には規格上の基準がある。"
+},
+{
+id:29,cat:"standard",name:"規格",
+q:"自動火災報知設備の発信機について、正しい説明はどれか。",
+c:["火災を発見した人が手動で操作する装置","煙を検出する装置","温度を測定する装置","消火薬剤を放出する装置"],
+a:0,
+e:"発信機は人が手動で操作して火災信号を送る装置。"
+},
+{
+id:30,cat:"standard",name:"規格",
+q:"火災報知設備の地区音響装置について、正しい説明はどれか。",
+c:["火災を音響で知らせる","煙を検出する","電源を変圧する","消火設備を点検する"],
+a:0,
+e:"地区音響装置は火災発生を音響で知らせるための装置。"
+},
+
+{
+id:31,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】天井に取り付けられ、周囲温度の上昇率によって火災を感知する装置はどれか。",
+c:["差動式スポット型感知器","定温式スポット型感知器","光電式スポット型煙感知器","発信機"],
+a:0,
+e:"差動式スポット型感知器は温度上昇率を検出する。"
+},
+{
+id:32,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】火災を発見した人が押しボタンを操作して火災信号を送る装置はどれか。",
+c:["発信機","地区音響装置","終端抵抗器","感知器"],
+a:0,
+e:"発信機は人が手動で操作する火災報知設備の装置。"
+},
+{
+id:33,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】回路の末端に取り付け、断線監視などに用いられる部品はどれか。",
+c:["終端抵抗器","表示灯","地区音響装置","感知器"],
+a:0,
+e:"終端抵抗器は回路末端に設置され、断線などの監視に使用される。"
+},
+{
+id:34,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】火災発生時に警戒区域を表示する機器はどれか。",
+c:["受信機","発信機","差動式感知器","終端抵抗器"],
+a:0,
+e:"受信機は火災信号を受信し、警戒区域などを表示する。"
+},
+{
+id:35,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】煙による光の散乱を利用して火災を検出する感知器はどれか。",
+c:["光電式スポット型煙感知器","差動式スポット型感知器","定温式スポット型感知器","発信機"],
+a:0,
+e:"光電式煙感知器は煙による光の散乱などを利用する。"
+},
+{
+id:36,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】受信機に火災信号を送るための手動操作装置はどれか。",
+c:["発信機","感知器","終端抵抗器","地区音響装置"],
+a:0,
+e:"発信機は手動操作によって受信機に火災信号を送る。"
+},
+{
+id:37,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】火災発生を音で知らせるために設置される装置はどれか。",
+c:["地区音響装置","終端抵抗器","定温式感知器","受信機の予備電源"],
+a:0,
+e:"地区音響装置は火災発生を音響で知らせる。"
+},
+{
+id:38,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】常用電源が停止した場合に、受信機へ電力を供給するものはどれか。",
+c:["予備電源","発信機","終端抵抗器","地区表示灯"],
+a:0,
+e:"予備電源は停電時などに受信機へ電力を供給する。"
+},
+{
+id:39,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】火災が発生した区域を表示するために受信機に設けられるものはどれか。",
+c:["地区表示灯","終端抵抗器","感知器のベース","予備電源"],
+a:0,
+e:"地区表示灯によって火災発生地区を表示する。"
+},
+{
+id:40,cat:"practical",name:"実技・鑑別",
+q:"【鑑別】周囲温度が一定の設定温度以上になると作動する感知器はどれか。",
+c:["定温式スポット型感知器","差動式スポット型感知器","光電式煙感知器","発信機"],
+a:0,
+e:"定温式感知器は一定温度以上になることで作動する。"
+}
+
+];
+
+// 学習記録
+const STORAGE_KEY="shobo_otsu4_drill_v2";
+
+function todayKey(){
+ return new Date().toLocaleDateString("sv-SE");
+}
+
+function loadData(){
+ try{
+  const d=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(d && typeof d==="object"){
+   return {
+    total:Number(d.total)||0,
+    correct:Number(d.correct)||0,
+    daily:d.daily||{},
+    wrong:Array.isArray(d.wrong)?d.wrong:[],
+    answered:Array.isArray(d.answered)?d.answered:[]
+   };
+  }
+ }catch(e){}
+ return {total:0,correct:0,daily:{},wrong:[],answered:[]};
+}
+
+let data=loadData();
+let session=[];
+let index=0;
+let locked=false;
+
+function save(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function updateStats(){
+ document.getElementById("total").textContent=data.total;
+ document.getElementById("correctTotal").textContent=data.correct;
+ document.getElementById("rate").textContent=
+ data.total?Math.round(data.correct/data.total*100)+"%":"0%";
+
+ const n=data.daily[todayKey()]||0;
+ document.getElementById("today").textContent="今日 "+n+"問";
+ document.getElementById("todayCount").textContent=n+"問";
+ document.getElementById("wrongCount").textContent=data.wrong.length+"問";
+ document.getElementById("bankCount").textContent="収録 "+QUESTIONS.length+"問";
+}
+
+function shuffle(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function start(mode){
+ let pool=QUESTIONS;
+
+ if(mode==="law")pool=QUESTIONS.filter(q=>q.cat==="law");
+ if(mode==="device")pool=QUESTIONS.filter(q=>q.cat==="device");
+ if(mode==="standard")pool=QUESTIONS.filter(q=>q.cat==="standard");
+ if(mode==="practical")pool=QUESTIONS.filter(q=>q.cat==="practical");
+ if(mode==="wrong")pool=QUESTIONS.filter(q=>data.wrong.includes(q.id));
+
+ if(pool.length===0){
+  alert("対象の問題がありません。");
+  return;
+ }
+
+ let amount=document.getElementById("count").value;
+ session=shuffle(pool);
+
+ if(amount!=="all"){
+  session=session.slice(0,Math.min(Number(amount),session.length));
+ }
+
+ index=0;
+ showQuestion();
+}
+
+function showQuestion(){
+ locked=false;
+ const q=session[index];
+
+ document.getElementById("progressText").textContent=
+ "第 "+(index+1)+" 問 / "+session.length+" 問";
+
+ document.getElementById("bar").style.width=
+ ((index+1)/session.length*100)+"%";
+
+ document.getElementById("category").textContent=q.name;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").innerHTML="";
+ document.getElementById("next").classList.add("hidden");
+
+ const area=document.getElementById("options");
+ area.innerHTML="";
+
+ q.c.forEach((choice,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=(i+1)+"．"+choice;
+  b.addEventListener("click",()=>answer(i));
+  area.appendChild(b);
+ });
+}
+
+function answer(selected){
+ if(locked)return;
+ locked=true;
+
+ const q=session[index];
+ const correct=selected===q.a;
+
+ data.total++;
+ if(correct){
+  data.correct++;
+  data.wrong=data.wrong.filter(id=>id!==q.id);
+ }else{
+  if(!data.wrong.includes(q.id))data.wrong.push(q.id);
+ }
+
+ const day=todayKey();
+ data.daily[day]=(data.daily[day]||0)+1;
+ data.answered.push({
+  id:q.id,
+  date:day,
+  correct:correct
+ });
+
+ save();
+ updateStats();
+
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.a)b.classList.add("correct");
+  if(i===selected&&!correct)b.classList.add("wrong");
+ });
+
+ document.getElementById("feedback").innerHTML=
+ "<strong>"+(correct?"正解！":"不正解")+"</strong><br>"+
+ "正解："+(q.a+1)+"．"+q.c[q.a]+"<br><br>"+
+ "<strong>解説</strong><br>"+q.e;
+
+ const next=document.getElementById("next");
+ next.textContent=index===session.length-1?"結果を見る":"次の問題";
+ next.classList.remove("hidden");
+}
+
+function nextQuestion(){
+ if(!locked)return;
+
+ index++;
+
+ if(index>=session.length){
+  finish();
+  return;
+ }
+
+ showQuestion();
+}
+
+function finish(){
+ document.getElementById("progressText").textContent="出題終了";
+ document.getElementById("category").textContent="結果";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("question").textContent=
+ "今回の学習が終了しました。";
+
+ document.getElementById("options").innerHTML="";
+ document.getElementById("feedback").innerHTML=
+ "出題数："+session.length+"問<br>"+
+ "累計回答："+data.total+"問<br>"+
+ "累計正答率："+(data.total?
+ Math.round(data.correct/data.total*100):0)+"%";
+
+ document.getElementById("next").classList.add("hidden");
+}
+
+document.getElementById("start").addEventListener("click",()=>{
+ start(document.getElementById("mode").value);
+});
+
+document.getElementById("next").addEventListener("click",nextQuestion);
+
+document.getElementById("review").addEventListener("click",()=>{
+ document.getElementById("mode").value="wrong";
+ start("wrong");
+});
+
+document.getElementById("export").addEventListener("click",()=>{
+ const blob=new Blob(
+ [JSON.stringify(data,null,2)],
+ {type:"application/json"}
+ );
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="shobo-otsu4-study-record.json";
+ a.click();
+ URL.revokeObjectURL(url);
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+ if(!confirm("学習記録をすべて削除する？"))return;
+ data={total:0,correct:0,daily:{},wrong:[],answered:[]};
+ save();
+ updateStats();
+ alert("学習記録をリセットしたよ。");
+});
+
+updateStats();
+</script>
+</body>
+</html>
