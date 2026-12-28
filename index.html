@@ -1,1 +1,117 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消防設備士乙4 ドリル</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#202938;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+header{background:#17365d;color:white;padding:22px 18px}
+header h1{font-size:21px;margin:0 0 6px}
+header p{margin:0;font-size:13px;color:#dce7f5}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #0000000c}
+.small{font-size:13px;color:#687386}
+h2{font-size:18px;margin:8px 0 14px}
+button{border:0;border-radius:10px;padding:14px;width:100%;font-size:15px;font-weight:bold;background:#245a96;color:white;margin-top:10px}
+button.sub{background:#e8edf4;color:#26364a}
+button.option{background:white;color:#26364a;border:1px solid #ccd5e0;text-align:left;margin-top:9px}
+button.option:disabled{opacity:1}
+button.correct{background:#d9f3e3;border-color:#48a66c;color:#145c31}
+button.wrong{background:#ffe0e0;border-color:#d66;color:#8b2020}
+#feedback{line-height:1.7;margin-top:14px}
+.hidden{display:none}
+.stat{display:flex;justify-content:space-between;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>消防設備士 乙種第4類</h1>
+<p>一問一答ドリル</p>
+</header>
+<main>
+<div class="card">
+<div class="stat"><span>累計回答数</span><b id="total">0問</b></div>
+<div class="stat"><span>正解数</span><b id="correctTotal">0問</b></div>
+<div class="stat"><span>正答率</span><b id="rate">0%</b></div>
+</div>
+
+<div class="card" id="quiz">
+<div class="small" id="progress">第1問</div>
+<div class="small" id="category"></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="next" class="hidden" onclick="nextQuestion()">次の問題へ</button>
+</div>
+
+<div class="card">
+<h2>学習記録</h2>
+<div class="stat"><span>今日の回答数</span><b id="today">0問</b></div>
+<div class="stat"><span>間違えた問題</span><b id="mistakes">0問</b></div>
+<button class="sub" onclick="reviewWrong()">間違えた問題を復習</button>
+<button class="sub" onclick="resetHistory()">学習記録をリセット</button>
+</div>
+</main>
+<script>
+const questions=[
+{c:"消防関係法令",q:"消防用設備等の設置・維持について定めている法律はどれか。",o:["消防法","建築基準法","電気事業法","労働基準法"],a:0,e:"消防用設備等の設置・維持に関する基本的な法律は消防法。"},
+{c:"自動火災報知設備",q:"自動火災報知設備において、火災を感知する機器はどれか。",o:["受信機","感知器","発信機","地区音響装置"],a:1,e:"感知器が火災による熱・煙などを感知し、受信機へ信号を送る。"},
+{c:"自動火災報知設備",q:"P型受信機において、火災信号を発信するために人が操作する機器はどれか。",o:["感知器","終端抵抗器","発信機","表示灯"],a:2,e:"発信機は、人が火災を発見した際に手動で火災信号を送る機器。"},
+{c:"感知器",q:"煙感知器の代表的な方式はどれか。",o:["差動式","定温式","光電式","熱電対式"],a:2,e:"光電式スポット型感知器などが煙感知器の代表例。"},
+{c:"受信機",q:"自動火災報知設備の受信機の主な役割はどれか。",o:["煙を検知する","信号を受信し火災表示・警報を行う","消火薬剤を放出する","避難経路を確保する"],a:1,e:"受信機は感知器や発信機からの信号を受信し、火災表示や警報を行う。"},
+{c:"配線・機器",q:"終端抵抗器を設置する主な目的はどれか。",o:["電圧を上げる","回路の断線などを監視する","感知器を加熱する","警報音を大きくする"],a:1,e:"終端抵抗器は回路の末端に設置し、回路の正常状態を監視するために用いる。"}
+];
+let history=JSON.parse(localStorage.getItem("otsu4_history")||"[]");
+let index=0,answered=false,wrongMode=false,queue=[...questions.keys()];
+function save(){localStorage.setItem("otsu4_history",JSON.stringify(history));updateStats()}
+function updateStats(){
+document.getElementById("total").textContent=history.length+"問";
+let good=history.filter(x=>x.ok).length;
+document.getElementById("correctTotal").textContent=good+"問";
+document.getElementById("rate").textContent=(history.length?Math.round(good/history.length*100):0)+"%";
+let today=new Date().toLocaleDateString("ja-JP");
+document.getElementById("today").textContent=history.filter(x=>x.day===today).length+"問";
+document.getElementById("mistakes").textContent=new Set(history.filter(x=>!x.ok).map(x=>x.id)).size+"問";
+}
+function showQuestion(){
+answered=false;
+if(index>=queue.length){document.getElementById("question").textContent="今回の問題は終了！";document.getElementById("options").innerHTML="";document.getElementById("category").textContent="";document.getElementById("feedback").textContent="お疲れさま。学習記録は保存されているよ。";document.getElementById("next").classList.add("hidden");return}
+let q=questions[queue[index]];
+document.getElementById("progress").textContent="第"+(index+1)+"問 / "+queue.length+"問";
+document.getElementById("category").textContent=q.c;
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+document.getElementById("options").innerHTML="";
+q.o.forEach((v,i)=>{
+let b=document.createElement("button");b.className="option";b.textContent=(i+1)+". "+v;b.onclick=()=>answer(i);document.getElementById("options").appendChild(b);
+});
+}
+function answer(n){
+if(answered)return;
+answered=true;
+let id=queue[index],q=questions[id],ok=n===q.a;
+history.push({id,ok,day:new Date().toLocaleDateString("ja-JP")});save();
+[...document.querySelectorAll("#options button")].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===n)b.classList.add("wrong")});
+document.getElementById("feedback").innerHTML=(ok?"<b style='color:green'>正解！</b>":"<b style='color:#c33'>不正解</b>")+"<br>正解："+q.o[q.a]+"<br>"+q.e;
+document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){index++;showQuestion()}
+function reviewWrong(){
+let ids=[...new Set(history.filter(x=>!x.ok).map(x=>x.id))];
+if(!ids.length){alert("間違えた問題はまだないよ");return}
+queue=ids;index=0;showQuestion();window.scrollTo(0,0);
+}
+function resetHistory(){
+if(confirm("学習記録をすべて削除する？")){
+history=[];save();queue=[...questions.keys()];index=0;showQuestion();
+}
+}
+updateStats();showQuestion();
+</script>
+</body>
+</html>
+
